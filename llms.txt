@@ -1,0 +1,21 @@
+# Forma Asset Manager
+
+> Local web tool (Node.js + Express backend, vanilla JS frontend) to manage Asset Categories in Autodesk Forma / Autodesk Construction Cloud (ACC) projects without coding: bulk import from CSV, export to CSV, and copy category structures between projects, with a hub and project selector, dry-run mode and a live import log. MIT licence.
+
+- Source: https://github.com/diegogonzalezcloud/autodesk-forma-build-asset-mng
+- Video tutorial: https://www.youtube.com/watch?v=DGxgKPG17cY
+- Author: Diego González Pascual. Not an official Autodesk product.
+
+## Setup
+
+1. Node.js 18 or later.
+2. Create an Autodesk Platform Services (APS) app (https://aps.autodesk.com): type Traditional Web App, callback http://localhost:3000/auth/callback, Autodesk Construction Cloud API enabled.
+3. git clone https://github.com/diegogonzalezcloud/autodesk-forma-build-asset-mng.git, then npm install and npm start, and open http://localhost:3000.
+4. Enter the APS Client ID and Client Secret, sign in with the Autodesk account (3-legged OAuth 2.0) and pick a hub and project.
+
+## Code
+
+- server.js: Express server. routes/auth.js: OAuth. routes/api.js: API routes.
+- services/aps.js: calls to the ACC Assets API. services/import.js and services/export.js: CSV import and export.
+- public/: frontend (pages for import, export, help and about).
+- The CSV format is described in README.md.
